@@ -127,6 +127,21 @@ alias gst='git fetch --all --quiet && git status'
 alias cld=claude
 alias cldy='claude --dangerously-skip-permissions'
 
+# 1Password: sign in to this shell (skipped if already signed in). A function, not an
+# alias, because `op signin` prints an export that has to be eval'd in this shell.
+opin() { op whoami >/dev/null 2>&1 || eval "$(op signin)"; }
+
+# Short-lived agent token into ~/.op-agent-token (home repo justfile), signing in first.
+#   opagent                                  read-only, 8h, Service - Agent Admin
+#   opagent rw 8h "Service - Agent Smith"    read/write, plus another vault
+#   opagent clear                            delete the token file
+opagent() {
+  local mode=${1:-read}; (( $# )) && shift
+  [[ $mode == (read|rw|clear|verify) ]] || { echo "usage: opagent [read|rw|clear|verify] [expiry] [extra vaults...]" >&2; return 1; }
+  [[ $mode == clear ]] || opin || return
+  just --justfile ~/projects-personal/home/justfile --working-directory ~/projects-personal/home "op-agent-$mode" "$@"
+}
+
 # Set LS_COLORS using vivid with tokyo-night theme
 # This applies to fd, ls, and other file-listing tools
 if (( $+commands[vivid] )); then

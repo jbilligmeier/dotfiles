@@ -132,12 +132,15 @@ alias cldy='claude --dangerously-skip-permissions'
 opin() { op whoami >/dev/null 2>&1 || eval "$(op signin)"; }
 
 # Short-lived agent token into ~/.op-agent-token (home repo justfile), signing in first.
-#   opagent                                  read-only, 8h, Service - Agent Admin
-#   opagent rw 8h "Service - Agent Smith"    read/write, plus another vault
+#   opagent                                  read-only, 48h, Service - Agent Admin
+#   opagent rw "Service - Agent Smith"       read/write, 48h, plus another vault
+#   opagent rw 8h                            a different expiry
 #   opagent clear                            delete the token file
 opagent() {
   local mode=${1:-read}; (( $# )) && shift
   [[ $mode == (read|rw|clear|verify) ]] || { echo "usage: opagent [read|rw|clear|verify] [expiry] [extra vaults...]" >&2; return 1; }
+  # No expiry given (first argument isn't like 8h or 2d): default to 48h.
+  [[ $mode == (read|rw) && $1 != <->[smhd] ]] && set -- 48h "$@"
   [[ $mode == clear ]] || opin || return
   just --justfile ~/projects-personal/home/justfile --working-directory ~/projects-personal/home "op-agent-$mode" "$@"
 }

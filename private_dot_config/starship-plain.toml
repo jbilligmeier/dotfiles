@@ -1,6 +1,7 @@
 # The same prompt as starship.toml with no Nerd Font glyphs: plain blocks instead of
 # powerline arrows and icons. .zshrc picks this file when the terminal can't be
-# trusted to have a Nerd Font (NERD_FONT=0). Keep the two in step.
+# trusted to have a Nerd Font (NERD_FONT=0). Keep the two in step, palette included.
+palette = "tokyonight"
 
 format = """
 $hostname\
@@ -10,6 +11,16 @@ $git_status\
 $time\
 \n$character"""
 
+[palettes.tokyonight]
+dark = "#1a1b26"
+light = "#c0caf5"
+blue = "#7aa2f7"
+cyan = "#7dcfff"
+green = "#9ece6a"
+red = "#f7768e"
+gutter = "#3b4261"
+panel = "#1d2230"
+dim = "#a9b1d6"
 
 [character]
 success_symbol = '[>](bold green)'
@@ -17,25 +28,25 @@ error_symbol = '[x](bold red)'
 
 [hostname]
 ssh_only = false
-format = "[ $hostname ](bold fg:black bg:bright-white)"
+format = "[ $hostname ](bold fg:dark bg:light)"
 
 [directory]
-format = "[ $path ](bg:blue)"
+format = "[ $path ](bold fg:dark bg:blue)"
 truncation_length = 5
 truncate_to_repo = true
 truncation_symbol = ".../"
 
 [git_branch]
-style = "bg:bright-black"
-format = '[[ git:$branch ](fg:bright-blue bg:bright-black)]($style)'
+style = "bg:gutter"
+format = '[[ git:$branch ](fg:cyan bg:gutter)]($style)'
 
 [git_status]
-style = "bg:bright-black"
-format = '[[($all_status$ahead_behind )](fg:bright-blue bg:bright-black)]($style)'
+style = "bg:gutter"
+format = '[[($all_status$ahead_behind )](fg:cyan bg:gutter)]($style)'
 
 [time]
 disabled = false
 time_format = "%I:%M%P" # Hour:Minute Format
 use_12hr = true
-style = "bg:#1d2230"
-format = '[[ $time ](fg:white bg:#1d2230)]($style)'
+style = "bg:panel"
+format = '[[ $time ](fg:dim bg:panel)]($style)'

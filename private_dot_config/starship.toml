@@ -1,17 +1,35 @@
+# Colors come from the Tokyo Night palette below, not named ANSI colors
+# ("blue", "bright-white"): each terminal draws named colors from its own
+# palette, so Apple Terminal's stock one turned the directory block a harsh navy.
+# Palette names resolve to these hex values first, so it looks the same
+# everywhere. starship-plain.toml uses the same palette.
+palette = "tokyonight"
+
 format = """
-[░▒▓](fg:bright-white)\
+[░▒▓](fg:light)\
 $hostname\
-[ ](bg:bright-white fg:black)\
-[](bg:blue fg:bright-white)\
+[ ](bg:light fg:dark)\
+[](bg:blue fg:light)\
 $directory\
-[](fg:blue bg:bright-black)\
+[](fg:blue bg:gutter)\
 $git_branch\
 $git_status\
-[](fg:bright-black bg:#1d2230)\
+[](fg:gutter bg:panel)\
 $time\
-[ ](fg:#1d2230)\
+[ ](fg:panel)\
 \n$character"""
 
+[palettes.tokyonight]
+dark = "#1a1b26"     # background
+light = "#c0caf5"    # foreground
+blue = "#7aa2f7"
+cyan = "#7dcfff"
+green = "#9ece6a"
+red = "#f7768e"
+gutter = "#3b4261"   # git block
+panel = "#1d2230"    # time block
+lang = "#212736"     # language version blocks
+dim = "#a9b1d6"
 
 [character]
 success_symbol = '[](bold green)'
@@ -19,10 +37,10 @@ error_symbol = '[󰬅](bold red)'
 
 [hostname]
 ssh_only = false
-format = "[  $hostname  ](bold fg:black bg:bright-white)"
+format = "[  $hostname  ](bold fg:dark bg:light)"
 
 [directory]
-format = "[ $path ](bg:blue)"
+format = "[ $path ](bold fg:dark bg:blue)"
 truncation_length = 5
 truncate_to_repo = true
 truncation_symbol = "…/"
@@ -35,41 +53,41 @@ truncation_symbol = "…/"
 
 [git_branch]
 symbol = ""
-style = "bg:bright-black"
-format = '[[ $symbol $branch ](fg:bright-blue bg:bright-black)]($style)'
+style = "bg:gutter"
+format = '[[ $symbol $branch ](fg:cyan bg:gutter)]($style)'
 
 [git_status]
-style = "bg:bright-black"
-format = '[[($all_status$ahead_behind )](fg:bright-blue bg:bright-black)]($style)'
+style = "bg:gutter"
+format = '[[($all_status$ahead_behind )](fg:cyan bg:gutter)]($style)'
 
 [python]
 symbol = "" 
 pyenv_version_name = true
-format = '[[ $symbol ($version) ](fg:bright-blue bg:#212736)]($style)'
+format = '[[ $symbol ($version) ](fg:cyan bg:lang)]($style)'
 
 [nodejs]
 symbol = ""
-style = "bg:#212736"
-format = '[[ $symbol ($version) ](fg:bright-blue bg:#212736)]($style)'
+style = "bg:lang"
+format = '[[ $symbol ($version) ](fg:cyan bg:lang)]($style)'
 
 [rust]
 symbol = ""
-style = "bg:#212736"
-format = '[[ $symbol ($version) ](fg:bright-blue bg:#212736)]($style)'
+style = "bg:lang"
+format = '[[ $symbol ($version) ](fg:cyan bg:lang)]($style)'
 
 [golang]
 symbol = ""
-style = "bg:#212736"
-format = '[[ $symbol ($version) ](fg:bright-blue bg:#212736)]($style)'
+style = "bg:lang"
+format = '[[ $symbol ($version) ](fg:cyan bg:lang)]($style)'
 
 [php]
 symbol = ""
-style = "bg:#212736"
-format = '[[ $symbol ($version) ](fg:bright-blue bg:#212736)]($style)'
+style = "bg:lang"
+format = '[[ $symbol ($version) ](fg:cyan bg:lang)]($style)'
 
 [time]
 disabled = false
 time_format = "%I:%M%P" # Hour:Minute Format
 use_12hr = true
-style = "bg:#1d2230"
-format = '[[  $time ](fg:white bg:#1d2230)]($style)'
+style = "bg:panel"
+format = '[[  $time ](fg:dim bg:panel)]($style)'

@@ -1,9 +1,14 @@
 {{ if eq .chezmoi.os "darwin" -}}
 #!/usr/bin/env bash
-# Use the Nerd Font in Apple Terminal's default profile, so the Starship prompt and
-# eza icons draw properly there (.zshrc trusts Apple Terminal to have it). Bump the
-# font or size here to re-run. Skips quietly if the font isn't installed yet.
+# Set up Apple Terminal for the Starship prompt: hide the [ ] prompt marks it draws
+# in the margins, and use the Nerd Font in the default profile so the prompt and
+# eza icons draw properly (.zshrc trusts Apple Terminal to have it). Bump the font
+# or size here to re-run. The font step skips quietly if it isn't installed yet.
 set -euo pipefail
+
+# Terminal marks each prompt line and draws brackets around it; hide them. Marks
+# still work (Cmd-Up/Down jumps between prompts). Takes effect in new windows.
+defaults write com.apple.Terminal ShowLineMarks -bool false
 
 font="JetBrainsMonoNFM-Regular"   # PostScript name of JetBrains Mono Nerd Font Mono
 size=13

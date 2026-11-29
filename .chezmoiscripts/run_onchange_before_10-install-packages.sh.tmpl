@@ -39,7 +39,9 @@ packages=(
   starship zellij vivid tree-sitter-cli nvimpager
   zoxide git-delta lazygit fastfetch
 )
-casks=(1password-cli)
+# The Nerd Font is for the Starship prompt and eza icons; 50-terminal-font sets
+# it in Apple Terminal.
+casks=(1password-cli font-jetbrains-mono-nerd-font)
 
 installed="$(brew list --formula -1)"
 missing=()

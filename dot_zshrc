@@ -28,7 +28,22 @@ plugins=(
 
 source $ZSH/oh-my-zsh.sh
 
-# Initialize Starship prompt
+# Nerd Font glyphs (the Starship prompt's arrows and icons, eza --icons).
+# Terminals can't report their font, so trust the ones known to have the glyphs:
+# Ghostty, kitty and WezTerm bundle them (their TERM also survives SSH), and on
+# macOS the dotfiles set a Nerd Font in Apple Terminal. Everything else gets plain
+# symbols. Set NERD_FONT=1 or 0 in ~/.zshrc.local to override; it's exported so
+# zellij panes and other child shells inherit the answer.
+if [[ -z $NERD_FONT ]]; then
+  case "$TERM_PROGRAM:$TERM" in
+    Apple_Terminal:*|ghostty:*|WezTerm:*|*:xterm-ghostty|*:xterm-kitty|*:wezterm) NERD_FONT=1 ;;
+    *) NERD_FONT=0 ;;
+  esac
+fi
+export NERD_FONT
+
+# Initialize Starship prompt (its config is picked after ~/.zshrc.local below;
+# Starship reads it on every prompt)
 eval "$(starship init zsh)"
 
 # fzf: Ctrl-R searches history, Ctrl-T inserts a file path, Alt-C cds into a
@@ -74,9 +89,10 @@ alias reload='chezmoi update && rm -f ~/.zcompdump* && source ~/.zshrc && rehash
 # Claude Code (CLAUDECODE=1) copies these aliases into its own shell, so the
 # swaps that change output or behavior are only for interactive use.
 if [[ -z "$CLAUDECODE" ]]; then
-  alias ls='eza --icons --group-directories-first'
-  alias ll='eza -l --icons --group-directories-first'
-  alias la='eza -la --icons --group-directories-first'
+  # $_eza_icons is --icons or empty, set from NERD_FONT below
+  alias ls='eza $_eza_icons --group-directories-first'
+  alias ll='eza -l $_eza_icons --group-directories-first'
+  alias la='eza -la $_eza_icons --group-directories-first'
   alias tree='eza --tree --git-ignore'
   # Debian/Ubuntu install bat as batcat
   (( $+commands[batcat] )) && alias cat='batcat' || alias cat='bat'
@@ -137,6 +153,15 @@ autoload -Uz bashcompinit && bashcompinit
 
 # Machine-specific settings and secrets that don't belong in the dotfiles repo
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
+
+# Apply the Nerd Font choice now that ~/.zshrc.local has had its say
+if [[ $NERD_FONT == 1 ]]; then
+  unset STARSHIP_CONFIG
+  _eza_icons=--icons
+else
+  export STARSHIP_CONFIG=~/.config/starship-plain.toml
+  _eza_icons=
+fi
 
 # Welcome screen (fastfetch + welcome-status): once per terminal, only in the
 # first zellij pane, never in Claude Code's shell, and not again on `reload`.

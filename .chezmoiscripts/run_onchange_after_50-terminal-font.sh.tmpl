@@ -1,0 +1,19 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+# Use the Nerd Font in Apple Terminal's default profile, so the Starship prompt and
+# eza icons draw properly there (.zshrc trusts Apple Terminal to have it). Bump the
+# font or size here to re-run. Skips quietly if the font isn't installed yet.
+set -euo pipefail
+
+font="JetBrainsMonoNFM-Regular"   # PostScript name of JetBrains Mono Nerd Font Mono
+size=13
+
+[ -f "$HOME/Library/Fonts/JetBrainsMonoNerdFontMono-Regular.ttf" ] || exit 0
+
+osascript >/dev/null <<EOF || echo "Couldn't set Terminal's font; set it in Terminal > Settings > Profiles" >&2
+tell application "Terminal"
+  set font name of default settings to "$font"
+  set font size of default settings to $size
+end tell
+EOF
+{{ end -}}

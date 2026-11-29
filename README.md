@@ -30,5 +30,10 @@ sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin init --apply jbilligmeie
   (`private_dot_config/fastfetch/`) plus status lines from `welcome-status`.
   List services to watch in `~/.config/welcome/services` (not tracked);
   run `welcome` to show it again.
+- The prompt and `eza` icons need a Nerd Font. `.zshrc` turns them on in
+  terminals known to have one (Ghostty, kitty, WezTerm, and Apple Terminal, where
+  a macOS script sets JetBrains Mono Nerd Font) and otherwise uses the plain
+  `starship-plain.toml`. Put `NERD_FONT=1` (or `0`) in `~/.zshrc.local` to
+  override, e.g. for iTerm2 or Termius with a Nerd Font set.
 - Machine-specific settings and secrets go in `~/.zshrc.local` and
   `~/.gitconfig.local` (not tracked).

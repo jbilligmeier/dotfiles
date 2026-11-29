@@ -1,0 +1,41 @@
+# The same prompt as starship.toml with no Nerd Font glyphs: plain blocks instead of
+# powerline arrows and icons. .zshrc picks this file when the terminal can't be
+# trusted to have a Nerd Font (NERD_FONT=0). Keep the two in step.
+
+format = """
+$hostname\
+$directory\
+$git_branch\
+$git_status\
+$time\
+\n$character"""
+
+
+[character]
+success_symbol = '[>](bold green)'
+error_symbol = '[x](bold red)'
+
+[hostname]
+ssh_only = false
+format = "[ $hostname ](bold fg:black bg:bright-white)"
+
+[directory]
+format = "[ $path ](bg:blue)"
+truncation_length = 5
+truncate_to_repo = true
+truncation_symbol = ".../"
+
+[git_branch]
+style = "bg:bright-black"
+format = '[[ git:$branch ](fg:bright-blue bg:bright-black)]($style)'
+
+[git_status]
+style = "bg:bright-black"
+format = '[[($all_status$ahead_behind )](fg:bright-blue bg:bright-black)]($style)'
+
+[time]
+disabled = false
+time_format = "%I:%M%P" # Hour:Minute Format
+use_12hr = true
+style = "bg:#1d2230"
+format = '[[ $time ](fg:white bg:#1d2230)]($style)'

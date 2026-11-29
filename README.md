@@ -22,8 +22,8 @@ sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin init --apply jbilligmeie
 
 - `dot_*` files map to `~/.*`; `*.tmpl` files are templates.
 - `.chezmoiscripts/` install apt packages and GitHub-release tools (into
-  `~/.local/bin`) on Linux or Homebrew packages on macOS, install oh-my-zsh,
-  and sync LazyVim plugins.
+  `~/.local/bin`) on Linux or Homebrew packages on macOS, install oh-my-zsh and
+  update it monthly, and sync LazyVim plugins.
 - `.eza/` holds the vendored Tokyo Night eza theme plus custom colors;
   `private_dot_config/eza/theme.yml.tmpl` merges them. Edit `.eza/extensions.yml`.
 - New shells open with a welcome screen: fastfetch

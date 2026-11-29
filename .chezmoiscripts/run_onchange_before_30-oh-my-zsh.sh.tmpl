@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Install oh-my-zsh (plugins only; Starship draws the prompt), keep it current,
+# and make zsh the login shell. .zshrc turns off oh-my-zsh's own updater, so this
+# takes its place: the month below changes this script's contents, so chezmoi
+# re-runs it on the first apply (or `reload`) of each month.
+# month: {{ now | date "2006-01" }}
+set -euo pipefail
+
+omz="$HOME/.oh-my-zsh"
+if [ ! -d "$omz" ]; then
+  git clone -q --depth 1 https://github.com/ohmyzsh/ohmyzsh.git "$omz"
+elif [ -d "$omz/.git" ]; then
+  # Fast-forward only. A local edit or no network just skips the update; it
+  # shouldn't fail the whole apply.
+  git -C "$omz" pull -q --ff-only 2>/dev/null || echo "Skipped oh-my-zsh update (offline or local changes in $omz)" >&2
+fi
+
+# $USER is unset in some environments (e.g. Docker builds)
+user="${USER:-$(id -un)}"
+if [ "$(uname)" = Darwin ]; then
+  login_shell="$(dscl . -read "/Users/$user" UserShell | awk '{print $2}')"
+else
+  login_shell="$(getent passwd "$user" | cut -d: -f7)"
+fi
+if command -v zsh >/dev/null && [ "$(basename "$login_shell")" != "zsh" ]; then
+  sudo chsh -s "$(command -v zsh)" "$user"
+fi

@@ -142,7 +142,11 @@ opagent() {
   # No expiry given (first argument isn't like 8h or 2d): default to 48h.
   [[ $mode == (read|rw) && $1 != <->[smhd] ]] && set -- 48h "$@"
   [[ $mode == clear ]] || opin || return
-  just --justfile ~/projects-personal/home/justfile --working-directory ~/projects-personal/home "op-agent-$mode" "$@"
+  # The home repo is in ~/projects-personal on atlas and ~/development/personal on the Macs
+  local home=~/projects-personal/home
+  [[ -d $home ]] || home=~/development/personal/home
+  [[ -f $home/justfile ]] || { echo "opagent: no home repo at ~/projects-personal/home or $home" >&2; return 1; }
+  just --justfile "$home/justfile" --working-directory "$home" "op-agent-$mode" "$@"
 }
 
 # Set LS_COLORS using vivid with tokyo-night theme

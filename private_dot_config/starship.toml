@@ -6,9 +6,9 @@
 palette = "tokyonight"
 
 format = """
-[░▒▓](fg:light)\
+[](fg:light)\
 $hostname\
-[ ](bg:light fg:dark)\
+$os\
 [](bg:blue fg:light)\
 $directory\
 [](fg:blue bg:gutter)\
@@ -37,7 +37,18 @@ error_symbol = '[󰬅](bold red)'
 
 [hostname]
 ssh_only = false
-format = "[  $hostname  ](bold fg:dark bg:light)"
+format = "[ $hostname ](bold fg:dark bg:light)"
+
+[os]
+# The logo after the hostname: Apple on macOS, distro logos on Linux.
+disabled = false
+format = "[ $symbol ](fg:dark bg:light)"
+
+[os.symbols]
+Macos = ""
+Ubuntu = ""
+Debian = ""
+Linux = ""
 
 [directory]
 format = "[ $path ](bold fg:dark bg:blue)"

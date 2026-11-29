@@ -37,3 +37,5 @@ sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin init --apply jbilligmeie
   override, e.g. for iTerm2 or Termius with a Nerd Font set.
 - Machine-specific settings and secrets go in `~/.zshrc.local` and
   `~/.gitconfig.local` (not tracked).
+  atlas's `~/.gitconfig.local` points GitHub at its fine-grained-token
+  helper (`git-credential-agents`, from the infra repo) instead of `gh`.

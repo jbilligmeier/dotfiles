@@ -5,15 +5,16 @@
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {
 {{- if and (hasKey .chezmoi "osRelease") (eq (get .chezmoi.osRelease "id") "ubuntu") }}
-    // fastfetch's own small Ubuntu logo is a jagged blob of letters; this line drawing reads better.
-    "source": "ubuntu_old2_small",
+    // The Ubuntu badge, pre-rendered: the orange is cell background (paints edge to edge, so no seams in
+    // Termius on iOS, which leaves gaps between rows) and the white symbol is quadrant characters on top.
+    // Images don't work there (Termius ignores the Kitty graphics protocol), and Braille dots look faint.
+    "type": "file-raw",
+    "source": "{{ .chezmoi.homeDir }}/.config/fastfetch/ubuntu-logo.ans",
 {{- else }}
     "type": "small",
 {{- end }}
-    "padding": { "top": 1, "left": 2, "right": 3 },
-{{- if and (hasKey .chezmoi "osRelease") (eq (get .chezmoi.osRelease "id") "ubuntu") }}
-    "color": { "1": "38;2;233;84;32", "2": "38;2;233;84;32" }
-{{- else }}
+    "padding": { "top": 1, "left": 2, "right": 3 }
+{{- if not (and (hasKey .chezmoi "osRelease") (eq (get .chezmoi.osRelease "id") "ubuntu")) }},
     "color": { "1": "38;2;158;206;106", "2": "38;2;224;175;104", "3": "38;2;255;158;100", "4": "38;2;247;118;142", "5": "38;2;187;154;247", "6": "38;2;122;162;247" }
 {{- end }}
   },

@@ -28,36 +28,12 @@ plugins=(
 
 source $ZSH/oh-my-zsh.sh
 
-# Nerd Font glyphs (the Starship prompt's arrows and icons, eza --icons).
-# Terminals can't report their font, so trust the ones known to have the glyphs:
-# Ghostty, kitty and WezTerm bundle them (their TERM also survives SSH), and on
-# macOS the dotfiles set a Nerd Font in Apple Terminal. Everything else gets plain
-# symbols. Set NERD_FONT=1 or 0 in ~/.zshrc.local to override; it's exported so
-# zellij panes and other child shells inherit the answer.
-# When neither says (Termius reports plain xterm-256color, also over SSH), ask the terminal its name (XTVERSION)
-# and recognise the Nerd Font ones: Termius answers "libghostty". The DA1 query after it is answered by every
-# terminal, so reading stops there instead of waiting on one that ignores XTVERSION.
-_terminal_name() {
-  [[ -t 0 && -w /dev/tty && -z $ZELLIJ && -z $TMUX ]] || return
-  local saved reply="" c wait=1.5
-  saved=$(stty -g 2>/dev/null) || return
-  stty -echo -icanon min 0 time 0 2>/dev/null
-  print -n $'\e[>q\e[c' > /dev/tty
-  # The first byte waits for the round trip (slow over SSH from a phone); the rest arrive together.
-  while read -rs -k1 -t $wait c; do reply+=$c; wait=0.3; [[ $reply == *$'\e['?*c ]] && break; done
-  stty "$saved" 2>/dev/null
-  [[ $reply == *$'\eP>|'* ]] && { reply=${reply#*$'\eP>|'}; print -r -- "${reply%%$'\e'*}"; }
-}
-if [[ -z $NERD_FONT ]]; then
-  case "$TERM_PROGRAM:$TERM" in
-    Apple_Terminal:*|ghostty:*|WezTerm:*|*:xterm-ghostty|*:xterm-kitty|*:wezterm) NERD_FONT=1 ;;
-    *) case "$(_terminal_name)" in
-         (*ghostty*|*kitty*|WezTerm*|iTerm2*) NERD_FONT=1 ;;
-         (*) NERD_FONT=0 ;;
-       esac ;;
-  esac
-fi
-unfunction _terminal_name
+# Nerd Font glyphs (the Starship prompt's arrows and icons, eza --icons). On by
+# default: every terminal these dotfiles are used from has a Nerd Font (the macOS
+# script sets one in Apple Terminal). For one that doesn't, put NERD_FONT=0 in
+# ~/.zshrc.local to get the plain starship-plain.toml prompt. Exported so zellij
+# panes and other child shells inherit it.
+: ${NERD_FONT:=1}
 export NERD_FONT
 
 # Initialize Starship prompt (its config is picked after ~/.zshrc.local below;
